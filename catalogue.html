@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue | Bloomify</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-ivory: #FAF9F7;
+            --text-charcoal: #2B2B2B;
+            --accent-blush: #E7B8B0;
+            --bg-taupe: #C8BFB6;
+            --white: #FFFFFF;
+            --border-color: rgba(43, 43, 43, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; overflow-y: scroll; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--text-charcoal);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; text-transform: uppercase; }
+
+        /* HEADER */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 30px 40px; border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-ivory);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+        nav ul { display: flex; gap: 40px; list-style: none; }
+        nav a { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; }
+        nav a:hover { color: var(--accent-blush); }
+
+        .btn {
+            display: inline-block; background-color: var(--text-charcoal); color: var(--white);
+            padding: 16px 40px; border-radius: 0; font-weight: 600; text-transform: uppercase;
+            font-size: 0.9rem; transition: background-color 0.3s ease; letter-spacing: 1px;
+            border: none; cursor: pointer;
+        }
+        .btn:hover { background-color: var(--accent-blush); color: var(--text-charcoal); }
+
+        .page-header { padding: 80px 40px 40px 40px; text-align: center; }
+        .page-header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .page-header p { color: #666; font-size: 1.1rem; }
+
+        .catalogue-container { padding: 0 40px 80px 40px; }
+        
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 1px; 
+            background-color: var(--border-color); 
+            border: 1px solid var(--border-color); 
+        }
+        
+        .product-card { background-color: var(--bg-ivory); padding: 40px 30px; display: flex; flex-direction: column; transition: 0.3s; }
+        .product-card:hover { background-color: #FFF; }
+        .card-img { height: 350px; margin-bottom: 30px; background-color: #eee; overflow: hidden; }
+        .card-img img { transition: transform 0.6s ease; }
+        .product-card:hover .card-img img { transform: scale(1.1); }
+        .product-meta { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 600; font-size: 1.1rem; }
+        .rating { color: #FFD700; font-size: 0.9rem; margin-bottom: 20px; }
+        .product-desc { font-size: 0.95rem; color: #555; line-height: 1.6; margin-bottom: 30px; flex-grow: 1; }
+
+        footer { background-color: var(--text-charcoal); color: var(--white); padding: 80px 40px; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-col h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--white); }
+        .footer-col p, .footer-col li { color: #aaa; margin-bottom: 10px; font-size: 0.95rem; }
+        .footer-bottom { margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; color: #666; }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            header { flex-direction: column; gap: 20px; position: relative; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">BLOOMIFY.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="catalogue.html" style="color: var(--accent-blush);">Catalogue</a></li>
+                <li><a href="index.html#meanings">Journal</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="btn" style="padding: 10px 24px;">Cart (0)</a>
+    </header>
+
+    <div class="page-header">
+        <h1>All Collections</h1>
+        <p>Curated blooms for your special moments.</p>
+    </div>
+
+    <div class="catalogue-container">
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="card-img"><img src="https://i.pinimg.com/736x/2a/7f/78/2a7f78ec8990ab81d6210a0dd8ece4b4.jpg" alt="Thumbelina Classic"></div>
+                <div class="product-meta"><span>Thumbelina Classic</span><span>Rp 245.000</span></div>
+                <div class="rating">★★★★★ (10 Reviews)</div>
+                <p class="product-desc">The classic version of our best-selling Thumbelina arrangement, featuring more blooms.</p>
+                <button class="btn" style="width: 100%;">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="card-img"><img src="https://i.pinimg.com/736x/9a/69/fc/9a69fc23e513c7d08e1dcf62a5a3fe97.jpg" alt="White Lilies"></div>
+                <div class="product-meta"><span>Pure Lilies</span><span>Rp 295.000</span></div>
+                <div class="rating">★★★★★ (5 Reviews)</div>
+                <p class="product-desc">Premium selection of large white lilies for extra elegance and sophistication.</p>
+                <button class="btn" style="width: 100%;">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <div class="card-img"><img src="https://i.pinimg.com/736x/6a/6b/26/6a6b26d6e31cdb8412df1fbb0112e158.jpg" alt="Sunny Day"></div>
+                <div class="product-meta"><span>Sunny Days</span><span>Rp 225.000</span></div>
+                <div class="rating">★★★★★ (15 Reviews)</div>
+                <p class="product-desc">A smaller, compact version of our signature Sunflowers bouquet, perfect for any desk.</p>
+                <button class="btn" style="width: 100%;">Add to Cart</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>BLOOMIFY.</h3>
+                    <p style="max-width: 300px;">Thoughtfully crafted flowers, every time. Bringing modern aesthetics to traditional floristry.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="catalogue.html">All Bouquets</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Subscriptions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Social</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">TikTok</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 Bloomify Inc.</span>
+                <span>Designed with Care.</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

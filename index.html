@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify | Modern Florist</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-ivory: #FAF9F7;
+            --text-charcoal: #2B2B2B;
+            --accent-blush: #E7B8B0;
+            --bg-taupe: #C8BFB6;
+            --highlight-champagne: #F2D8A7;
+            --white: #FFFFFF;
+            --border-color: rgba(43, 43, 43, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; overflow-y: scroll; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--text-charcoal);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; text-transform: uppercase; }
+        p { font-family: 'Manrope', sans-serif; font-weight: 400; line-height: 1.7; color: #555; }
+        a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        .btn {
+            display: inline-block; background-color: var(--text-charcoal); color: var(--white);
+            padding: 16px 40px; border-radius: 0; font-weight: 600; text-transform: uppercase;
+            font-size: 0.9rem; transition: background-color 0.3s ease; letter-spacing: 1px;
+            cursor: pointer; border: none;
+        }
+        .btn:hover { background-color: var(--accent-blush); color: var(--text-charcoal); }
+        
+        /* HEADER */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 30px 40px; border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-ivory); 
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+        nav ul { display: flex; gap: 40px; list-style: none; }
+        nav a { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; }
+        nav a:hover { color: var(--accent-blush); }
+
+        /* HERO */
+        .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; min-height: 80vh; border-bottom: 1px solid var(--border-color); }
+        .hero-text { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--border-color); }
+        .hero-text h1 { font-size: 5.5rem; margin-bottom: 30px; }
+        .hero-img { position: relative; background-color: var(--bg-taupe); }
+
+        /* MARQUEE */
+        .marquee-container { overflow: hidden; white-space: nowrap; background-color: var(--text-charcoal); color: var(--white); padding: 20px 0; }
+        .marquee-content { display: inline-block; animation: scroll 20s linear infinite; }
+        .marquee-item { display: inline-block; font-size: 1.2rem; text-transform: uppercase; font-weight: 600; margin-right: 60px; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* INTRO */
+        .intro { padding: 100px 20px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .intro h2 { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.4; text-transform: none; }
+
+        /* SHOP */
+        .menu-section { padding: 80px 40px; border-top: 1px solid var(--border-color); }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background-color: var(--border-color); border: 1px solid var(--border-color); }
+        .product-card { background-color: var(--bg-ivory); padding: 40px 30px; display: flex; flex-direction: column; transition: 0.3s; }
+        .product-card:hover { background-color: #FFF; }
+        .card-img { height: 350px; margin-bottom: 30px; background-color: #eee; position: relative; overflow: hidden; }
+        .card-img img { transition: transform 0.6s ease; }
+        .product-card:hover .card-img img { transform: scale(1.1); }
+        .product-meta { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 600; font-size: 1.1rem; }
+        .product-desc { font-size: 0.95rem; margin-bottom: 30px; flex-grow: 1; }
+        .rating { color: #FFD700; font-size: 0.9rem; margin-bottom: 20px; }
+
+        /* MEANING SECTION */
+        .meaning-wrapper {
+            border-top: 1px solid var(--border-color);
+            padding: 80px 40px;
+            background-color: var(--bg-taupe);
+        }
+        .meaning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .meaning-card { background: var(--white); display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.05); }
+        .meaning-img-small { height: 300px; width: 100%; overflow: hidden; }
+        .meaning-img-small img { transition: transform 0.5s ease; }
+        .meaning-card:hover .meaning-img-small img { transform: scale(1.05); }
+        .meaning-text { padding: 40px; text-align: center; }
+        .meaning-text h4 { font-size: 1.8rem; margin-bottom: 15px; color: var(--text-charcoal); }
+
+        /* --- BAGIAN FOUNDER (PERBAIKAN RASIO 4:3) --- */
+        .founder-section { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 80px; /* Jarak antar elemen dilebarkan sedikit */
+            padding: 100px 40px; 
+            border-top: 1px solid var(--border-color); 
+            background-color: var(--white); 
+        }
+        
+        .founder-img { 
+            /* KUNCI DISINI: Ubah ukuran jadi rasio 4:3 */
+            width: 400px;  /* Lebar 4 bagian */
+            height: 300px; /* Tinggi 3 bagian (400 * 3/4 = 300) */
+            flex-shrink: 0;
+            box-shadow: 20px 20px 0px var(--bg-taupe);
+        }
+        
+        /* Hapus object-position karena rasio wadah sudah pas dengan foto */
+        /* .founder-img img { object-position: top center; } <-- HAPUS */
+
+        .founder-content { 
+            max-width: 500px; /* Teks sedikit lebih ramping agar seimbang */
+        }
+        
+        .signature { font-family: 'Manrope', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text-charcoal); margin-top: 40px; letter-spacing: -0.02em; }
+
+        /* FOOTER */
+        footer { background-color: var(--text-charcoal); color: var(--white); padding: 80px 40px; margin-top: 0; }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 { font-size: 1.5rem; margin-bottom: 20px; color: var(--white); }
+        .footer-brand p { color: #aaa; font-size: 0.95rem; max-width: 300px; }
+
+        .footer-social h3 { font-size: 1.2rem; margin-bottom: 20px; color: var(--white); text-align: right; }
+        .social-icons { display: flex; gap: 20px; }
+        .social-icons a { 
+            font-size: 1.5rem; 
+            color: #aaa; 
+            transition: color 0.3s ease; 
+        }
+        .social-icons a:hover { color: var(--white); }
+
+        .footer-bottom { 
+            margin-top: 40px; 
+            padding-top: 40px; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            display: flex; 
+            justify-content: space-between;
+            color: #666; 
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .founder-section { flex-direction: column; text-align: center; gap: 40px; }
+            .founder-img { 
+                width: 100%; 
+                max-width: 400px; /* Maksimal lebar di HP */
+                height: auto; /* Tinggi otomatis menyesuaikan */
+                aspect-ratio: 4 / 3; /* KUNCI UNTUK HP: Paksa tetap rasio 4:3 */
+                box-shadow: 10px 10px 0px var(--bg-taupe); 
+            }
+            
+            .hero { grid-template-columns: 1fr; }
+            .hero-text { border-right: none; }
+            .hero-img { height: 300px; min-height: 300px; }
+            
+            .product-grid { grid-template-columns: 1fr; }
+            .meaning-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 3.5rem; }
+            
+            .footer-content { flex-direction: column; gap: 40px; }
+            .footer-social h3 { text-align: left; }
+            header { flex-direction: column; gap: 20px; position: relative; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">BLOOMIFY.</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="#meanings">Journal</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="btn" style="padding: 10px 24px;">Cart (0)</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Turning<br>Moments<br>Into Blooms</h1>
+            <p style="max-width: 400px; margin-bottom: 40px;">
+                We craft modern floral arrangements with thoughtful details. Born from a love of flowers and meaningful moments.
+            </p>
+            <a href="catalogue.html" class="btn">Explore Catalogue</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://i.pinimg.com/736x/74/c0/70/74c0703465398bad5d04573e5a19ad3e.jpg" alt="Aesthetic Flower Arrangement">
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-item">❋ Fresh Flowers</span>
+            <span class="marquee-item">❋ Handcrafted Arrangements</span>
+            <span class="marquee-item">❋ Same Day Delivery</span>
+            <span class="marquee-item">❋ Bloomify Your Day</span>
+            <span class="marquee-item">❋ Meaningful Gifts</span>
+            <span class="marquee-item">❋ Fresh Flowers</span>
+            <span class="marquee-item">❋ Handcrafted Arrangements</span>
+            <span class="marquee-item">❋ Same Day Delivery</span>
+        </div>
+    </div>
+
+    <section class="intro" id="about">
+        <h2>
+            "Bloomify was born from a love of flowers and meaningful moments. We blend floral artistry with modern creativity to craft arrangements that delight the eyes and touch the heart."
+        </h2>
+    </section>
+
+    <section class="menu-section" id="shop">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Blooms</h2>
+                </div>
+                <a href="catalogue.html" style="text-decoration: underline; font-weight: 600;">View All Products</a>
+            </div>
+
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/2a/7f/78/2a7f78ec8990ab81d6210a0dd8ece4b4.jpg" alt="Thumbelina Classic">
+                    </div>
+                    <div class="product-meta"><span>Thumbelina Classic</span><span>Rp 245.000</span></div>
+                    <div class="rating">★★★★★ (10 Reviews)</div>
+                    <p class="product-desc">The classic version of our best-selling Thumbelina arrangement, featuring more blooms.</p>
+                    <button class="btn" style="width: 100%;">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/9a/69/fc/9a69fc23e513c7d08e1dcf62a5a3fe97.jpg" alt="White Lilies">
+                    </div>
+                    <div class="product-meta"><span>Pure Lilies</span><span>Rp 295.000</span></div>
+                    <div class="rating">★★★★★ (5 Reviews)</div>
+                    <p class="product-desc">Premium selection of large white lilies for extra elegance and sophistication.</p>
+                    <button class="btn" style="width: 100%;">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img">
+                        <img src="https://i.pinimg.com/736x/6a/6b/26/6a6b26d6e31cdb8412df1fbb0112e158.jpg" alt="Sunny Day">
+                    </div>
+                    <div class="product-meta"><span>Sunny Days</span><span>Rp 225.000</span></div>
+                    <div class="rating">★★★★★ (15 Reviews)</div>
+                    <p class="product-desc">A smaller, compact version of our signature Sunflowers bouquet, perfect for any desk.</p>
+                    <button class="btn" style="width: 100%;">Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="meaning-wrapper" id="meanings">
+        <div class="meaning-grid">
+            <div class="meaning-card">
+                <div class="meaning-img-small">
+                    <img src="https://i.pinimg.com/1200x/77/df/7f/77df7f037d5fd61717420308afe8fb4f.jpg" alt="Pink Lilies Meaning">
+                </div>
+                <div class="meaning-text">
+                    <h4>The Meaning of Lilies</h4>
+                    <p>Symbolizes purity, devotion, renewal, and calm beauty. Often associated with elegance and heartfelt emotions. Perfect for expressing deep admiration and sympathy.</p>
+                </div>
+            </div>
+
+            <div class="meaning-card">
+                <div class="meaning-img-small">
+                    <img src="https://i.pinimg.com/1200x/c1/db/55/c1db5551f3280c8293d16caa991d9306.jpg" alt="Sunflowers Meaning">
+                </div>
+                <div class="meaning-text">
+                    <h4>The Meaning of Sunflowers</h4>
+                    <p>Symbolizes happiness, loyalty, optimism, and warmth. Represents positive energy and long-lasting joy. A bright choice to lift someone's spirits and show your appreciation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="founder-section">
+        <div class="founder-img">
+            <img src="founder.jpg" alt="Btari Amanda Widyadana">
+        </div>
+        <div class="founder-content">
+            <h2 style="font-size: 3rem; margin-bottom: 20px;">Meet<br>The Founder</h2>
+            <p style="margin-bottom: 20px; font-weight: 500; color: #333;">
+                "Flowers are more than just decoration; they are a language of their own. I started Bloomify to help people express what words sometimes cannot."
+            </p>
+            <p style="margin-bottom: 20px;">
+                I founded Bloomify because I felt that traditional floristry often prioritized quantity over emotion. I wanted to create a space where modern aesthetics meet deep connection—crafting arrangements that don't just look beautiful, but feel personal and significant.
+            </p>
+            <p>Every bouquet is personally curated to ensure it brings a heartfelt smile to your face.</p>
+            <div class="signature">Btari Amanda Widyadana</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>BLOOMIFY.</h3>
+                    <p>Thoughtfully crafted flowers, every time. Bringing modern aesthetics to traditional floristry.</p>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>SOCIAL</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2025 Bloomify</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
